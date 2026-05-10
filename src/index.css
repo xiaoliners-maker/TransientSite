@@ -1,0 +1,93 @@
+@import 'swiper/css';
+@import 'swiper/css/navigation';
+@import 'swiper/css/pagination';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply font-sans bg-cream antialiased overflow-x-hidden;
+    color: #3D2B1A;
+  }
+  h1, h2, h3, h4 { @apply font-serif; }
+}
+
+@layer components {
+  .section-tag {
+    @apply block text-xs font-medium tracking-widest uppercase text-gold mb-3;
+  }
+  .section-title {
+    @apply font-serif text-3xl md:text-4xl lg:text-5xl font-light leading-tight text-dark;
+  }
+  .section-sub {
+    @apply text-base text-muted leading-relaxed max-w-xl;
+  }
+  /* Hover variants moved out of @apply to avoid Tailwind v3 restriction */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-gold text-white text-sm font-medium tracking-wide uppercase px-7 py-3 rounded-full transition-all duration-300 cursor-pointer border-0;
+  }
+  .btn-primary:hover {
+    background-color: #A07840;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(160, 120, 64, 0.35);
+  }
+  .btn-outline {
+    @apply inline-flex items-center gap-2 bg-transparent text-white text-sm font-medium tracking-wide uppercase px-7 py-3 rounded-full transition-all duration-300 cursor-pointer;
+    border: 1.5px solid rgba(255,255,255,0.6);
+  }
+  .btn-outline:hover {
+    border-color: rgba(255,255,255,0.9);
+    background-color: rgba(255,255,255,0.1);
+    transform: translateY(-2px);
+  }
+  .btn-outline-dark {
+    @apply inline-flex items-center gap-2 bg-transparent text-gold text-sm font-medium tracking-wide uppercase px-7 py-3 rounded-full transition-all duration-300 cursor-pointer;
+    border: 1.5px solid rgba(201,169,110,0.4);
+  }
+  .btn-outline-dark:hover {
+    border-color: #C9A96E;
+    background-color: rgba(201,169,110,0.1);
+    transform: translateY(-2px);
+  }
+  .card {
+    @apply bg-white rounded-2xl transition-all duration-300;
+    box-shadow: 0 4px 24px rgba(44,31,14,0.07);
+  }
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 48px rgba(44,31,14,0.13);
+  }
+}
+
+/* Swiper custom styling */
+.swiper-pagination-bullet {
+  background: #C9A96E !important;
+  opacity: 0.4;
+}
+.swiper-pagination-bullet-active {
+  opacity: 1 !important;
+  width: 24px !important;
+  border-radius: 4px !important;
+}
+.swiper-button-next,
+.swiper-button-prev {
+  color: #C9A96E !important;
+}
+.swiper-button-next::after,
+.swiper-button-prev::after {
+  font-size: 1.1rem !important;
+  font-weight: 700;
+}
+
+/* Page transition */
+.page-enter {
+  opacity: 0;
+  transform: translateY(12px);
+}
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.5s ease;
+}
